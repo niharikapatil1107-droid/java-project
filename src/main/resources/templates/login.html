@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | SkillSwap</title>
+
+    <link rel="stylesheet" href="/style.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f8f7ff;
+            color: #292344;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 22px 8%;
+            background: white;
+        }
+
+        .logo {
+            font-size: 27px;
+            font-weight: bold;
+            color: #7047c5;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #292344;
+            margin-left: 22px;
+            font-weight: 600;
+        }
+
+        nav a:hover {
+            color: #7047c5;
+        }
+
+        .container {
+            max-width: 430px;
+            margin: 65px auto;
+            padding: 35px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.07);
+        }
+
+        h1 {
+            text-align: center;
+            color: #7047c5;
+            margin-bottom: 12px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #686078;
+            margin-bottom: 28px;
+        }
+
+        label {
+            display: block;
+            margin: 17px 0 8px;
+            font-weight: bold;
+        }
+
+        input {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #ddd;
+            border-radius: 7px;
+            font-size: 15px;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #7047c5;
+        }
+
+        .forgot {
+            display: block;
+            text-align: right;
+            margin-top: 12px;
+            color: #7047c5;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            margin-top: 25px;
+            background: #7047c5;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #5835a3;
+        }
+
+        .register {
+            text-align: center;
+            margin-top: 22px;
+            color: #686078;
+        }
+
+        .register a {
+            color: #7047c5;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        #message {
+            text-align: center;
+            margin-top: 15px;
+            color: #c0392b;
+            font-size: 14px;
+        }
+
+        @media (max-width: 600px) {
+            header {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            nav a {
+                margin: 0 8px;
+            }
+
+            .container {
+                margin: 35px 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">SkillSwap.</div>
+
+        <nav>
+            <a href="/">Home</a>
+            <a href="/explore">Explore</a>
+            <a href="/register">Sign Up</a>
+        </nav>
+    </header>
+
+    <div class="container">
+
+        <h1>Welcome Back!</h1>
+
+        <p class="subtitle">Login to continue your SkillSwap journey.</p>
+
+        <form id="loginForm">
+
+            <label for="email">Email Address</label>
+            <input
+                type="email"
+                id="email"
+                placeholder="Enter your email"
+                required
+            >
+
+            <label for="password">Password</label>
+            <input
+                type="password"
+                id="password"
+                placeholder="Enter your password"
+                required
+            >
+
+            <a href="#" class="forgot" id="forgotPassword">
+                Forgot Password?
+            </a>
+
+            <button type="submit">Login</button>
+
+            <p id="message"></p>
+
+        </form>
+
+        <p class="register">
+            Don't have an account?
+            <a href="/register">Create Account</a>
+        </p>
+
+    </div>
+
+    <script>
+        document.getElementById("loginForm").addEventListener("submit", function(event) {
+            event.preventDefault();
+
+            const email = document.getElementById("email").value.trim();
+            const password = document.getElementById("password").value;
+            const message = document.getElementById("message");
+
+            if (!email || !password) {
+                message.textContent = "Please fill in all the fields.";
+                return;
+            }
+
+            message.textContent = "Login form validated successfully!";
+        });
+
+        document.getElementById("forgotPassword").addEventListener("click", function(event) {
+            event.preventDefault();
+            alert("Password recovery will be available after backend integration.");
+        });
+    </script>
+
+    <script src="/js/script.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teach a Skill | SkillSwap</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<header>
+    <a class="logo" href="/">SkillSwap.</a>
+    <nav>
+        <a href="/">Home</a>
+        <a href="/explore">Explore</a>
+        <a href="/learn">Learn a Skill</a>
+        <a href="/login">Login</a>
+    </nav>
+</header>
+
+<main class="form-container wide-form">
+    <h1>Share Your Skills</h1>
+    <p class="section-description">Help others learn by sharing what you know.</p>
+
+    <form id="teachForm" data-demo-form="teach">
+
+        <label for="teacherName">Your Name</label>
+        <input type="text" id="teacherName" name="teacherName"
+               placeholder="Enter your name" required>
+
+        <label for="skillName">Skill You Want to Teach</label>
+        <input type="text" id="skillName" name="skillName"
+               placeholder="Example: Python Programming" required>
+
+        <label for="category">Skill Category</label>
+        <select id="category" name="category" required>
+            <option value="">Select a category</option>
+            <option>Technology</option>
+            <option>Design</option>
+            <option>Music</option>
+            <option>Languages</option>
+            <option>Communication</option>
+            <option>Other</option>
+        </select>
+
+        <label for="experience">Your Experience Level</label>
+        <select id="experience" name="experience" required>
+            <option value="">Select your experience</option>
+            <option>Beginner</option>
+            <option>Intermediate</option>
+            <option>Advanced</option>
+            <option>Expert</option>
+        </select>
+
+        <label for="description">About Your Skill</label>
+        <textarea id="description" name="description"
+                  placeholder="Describe what you can teach..." required></textarea>
+
+        <label for="teachingMode">Teaching Mode</label>
+        <select id="teachingMode" name="teachingMode" required>
+            <option value="">Select a mode</option>
+            <option>Online</option>
+            <option>In Person</option>
+            <option>Both</option>
+        </select>
+
+        <label for="availability">Your Availability</label>
+        <input type="text" id="availability" name="availability"
+               placeholder="Example: Weekends, evenings" required>
+
+        <label for="exchangeSkill">Skill You Would Like to Learn in Exchange (Optional)</label>
+        <input type="text" id="exchangeSkill" name="exchangeSkill"
+               placeholder="Example: Graphic Design">
+
+        <button type="submit" class="btn form-button">Submit Skill</button>
+
+        <p class="message" id="teachMessage" aria-live="polite"></p>
+    </form>
+</main>
+
+<footer>
+    <p>©️ 2026 SkillSwap. Learn Together. Grow Together.</p>
+</footer>
+
+<script src="/js/script.js"></script>
+</body>
+</html>

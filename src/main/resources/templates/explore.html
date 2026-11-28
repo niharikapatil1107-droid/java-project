@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | SkillSwap</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<header>
+    <a class="logo" href="/">SkillSwap.</a>
+    <nav>
+        <a href="/">Home</a>
+        <a href="/explore">Explore</a>
+        <a href="/register">Sign Up</a>
+    </nav>
+</header>
+
+<main class="form-container">
+    <h1>Welcome Back!</h1>
+    <p class="section-description">Login to continue your SkillSwap journey.</p>
+
+    <form id="loginForm" data-demo-form="login">
+
+        <label for="email">Email Address</label>
+        <input type="email" id="email" name="email" placeholder="Enter your email" required>
+
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" placeholder="Enter your password" required minlength="8">
+
+        <button type="submit" class="btn form-button">Login</button>
+
+        <p class="message" id="loginMessage" aria-live="polite"></p>
+    </form>
+
+    <p class="form-footer">
+        Don't have an account? <a href="/register">Register here</a>
+    </p>
+</main>
+
+<footer>
+    <p>©️ 2026 SkillSwap. Learn Together. Grow Together.</p>
+</footer>
+
+<script src="/js/script.js"></script>
+</body>
+</html>
