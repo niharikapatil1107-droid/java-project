@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teach a Skill | SkillSwap</title>
+
+    <link rel="stylesheet" href="/style.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f8f7ff;
+            color: #292344;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 22px 8%;
+            background: white;
+        }
+
+        .logo {
+            font-size: 27px;
+            font-weight: bold;
+            color: #7047c5;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #292344;
+            margin-left: 22px;
+            font-weight: 600;
+        }
+
+        nav a:hover {
+            color: #7047c5;
+        }
+
+        .container {
+            max-width: 650px;
+            margin: 50px auto;
+            padding: 35px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.07);
+        }
+
+        h1 {
+            text-align: center;
+            color: #7047c5;
+            margin-bottom: 12px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #686078;
+            margin-bottom: 28px;
+            line-height: 1.5;
+        }
+
+        label {
+            display: block;
+            margin: 16px 0 7px;
+            font-weight: bold;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 7px;
+            font-size: 15px;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #7047c5;
+        }
+
+        textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            margin-top: 25px;
+            background: #7047c5;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #5835a3;
+        }
+
+        #message {
+            text-align: center;
+            margin-top: 15px;
+            color: #4b8b55;
+        }
+
+        @media (max-width: 600px) {
+            header {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            nav a {
+                margin: 0 8px;
+            }
+
+            .container {
+                margin: 30px 15px;
+                padding: 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">SkillSwap.</div>
+
+        <nav>
+            <a href="/">Home</a>
+            <a href="/explore">Explore</a>
+            <a href="/login">Login</a>
+            <a href="/register">Sign Up</a>
+        </nav>
+    </header>
+
+    <div class="container">
+
+        <h1>Share Your Knowledge</h1>
+
+        <p class="subtitle">
+            Have a skill to share? Help others learn
+            while connecting with new people.
+        </p>
+
+        <form id="teachForm">
+
+            <label for="name">Your Name</label>
+            <input
+                type="text"
+                id="name"
+                placeholder="Enter your name"
+                required
+            >
+
+            <label for="skill">Skill You Want to Teach</label>
+            <input
+                type="text"
+                id="skill"
+                placeholder="Example: Python, Guitar, Designing"
+                required
+            >
+
+            <label for="category">Category</label>
+            <select id="category" required>
+                <option value="">Select a category</option>
+                <option>Technology</option>
+                <option>Design</option>
+                <option>Music</option>
+                <option>Languages</option>
+                <option>Communication</option>
+                <option>Other</option>
+            </select>
+
+            <label for="experience">Your Experience Level</label>
+            <select id="experience" required>
+                <option value="">Select your level</option>
+                <option>Beginner</option>
+                <option>Intermediate</option>
+                <option>Advanced</option>
+                <option>Professional</option>
+            </select>
+
+            <label for="description">Describe Your Skill</label>
+            <textarea
+                id="description"
+                placeholder="Tell learners what you can teach..."
+                required
+            ></textarea>
+
+            <label for="mode">Teaching Mode</label>
+            <select id="mode" required>
+                <option value="">Select a mode</option>
+                <option>Online</option>
+                <option>In Person</option>
+                <option>Both</option>
+            </select>
+
+            <label for="availability">Your Availability</label>
+            <input
+                type="text"
+                id="availability"
+                placeholder="Example: Weekends, evenings"
+                required
+            >
+
+            <label for="exchange">Skill You Want in Exchange (Optional)</label>
+            <input
+                type="text"
+                id="exchange"
+                placeholder="Example: Web Development"
+            >
+
+            <button type="submit">Submit Skill</button>
+
+            <p id="message"></p>
+
+        </form>
+
+    </div>
+
+    <script>
+        document.getElementById("teachForm").addEventListener("submit", function(event) {
+            event.preventDefault();
+
+            document.getElementById("message").textContent =
+                "Your skill details have been filled successfully!";
+
+            this.reset();
+        });
+    </script>
+
+    <script src="/js/script.js"></script>
+
+</body>
+</html>
